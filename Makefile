@@ -2,11 +2,11 @@ CC      = riscv64-unknown-elf-gcc
 QEMU    = qemu-system-riscv32
 
 CFLAGS  = -g -ffreestanding -nostdlib -fno-builtin -Wall -Wextra \
-          -march=rv32im -mabi=ilp32 -I.
+          -march=rv32im_zicsr -mabi=ilp32 -I.
 LDFLAGS = -T kernel/kernel.ld
 
 BUILD   = build
-SRCS_S  = kernel/entry.S
+SRCS_S  = $(wildcard kernel/*.S)
 SRCS_C  = $(wildcard kernel/*.c) $(wildcard drivers/*.c)
 
 OBJS    = $(patsubst kernel/%.S, $(BUILD)/%.o, $(SRCS_S)) \

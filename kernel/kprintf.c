@@ -1,6 +1,6 @@
+#include "defs.h"
 #include "drivers/uart.h"
 #include <stdarg.h>
-#include <stdint.h>
 
 static const char digits[] = "0123456789abcdef";
 
@@ -65,7 +65,7 @@ void kprintf(const char* fmt, ...) {
                 break;
             }
             case 'p': {
-                uintptr_t val = (uintptr_t)va_arg(args, void*);
+                uint32_t val = (uint32_t)va_arg(args, void*);
                 uart_puts("0x");
                 print_uint((uint32_t)val, 16);
                 break;
