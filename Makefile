@@ -17,7 +17,7 @@ TARGET  = $(BUILD)/kernel.elf
 all: $(TARGET)
 
 $(TARGET): $(OBJS) kernel/kernel.ld
-	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) -o $@
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) -lgcc -o $@
 
 $(BUILD)/%.o: kernel/%.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@

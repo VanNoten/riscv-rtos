@@ -4,8 +4,8 @@
 
 static const char digits[] = "0123456789abcdef";
 
-static void print_uint(uint32_t num, uint32_t base) {
-    char buf[16];
+static void print_uint(uint64_t num, uint32_t base) {
+    char buf[20];
     int i = 0;
 
     if (num == 0) {
@@ -57,6 +57,31 @@ void kprintf(const char* fmt, ...) {
             case 'u': {
                 unsigned int val = va_arg(args, unsigned int);
                 print_uint(val, 10);
+                break;
+            }
+            case 'l': {
+                if (p[1] != 'l') {
+                    uart_puts("%l");
+                    break;
+                }
+
+                p += 2;
+                switch (*p) {
+                    case 'u': {
+                        uint64_t val = va_arg(args, uint64_t);
+                        print_uint(val, 10);
+                        break;
+                    }
+                    case 'x': {
+                        uint64_t val = va_arg(args, uint64_t);
+                        print_uint(val, 16);
+                        break;
+                    }
+                    default:
+                        uart_puts("%ll");
+                        uart_putc(*p);
+                        break;
+                }
                 break;
             }
             case 'x': {

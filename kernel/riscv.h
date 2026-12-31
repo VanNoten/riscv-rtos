@@ -27,4 +27,24 @@ static inline uint32_t r_mtval(void) {
     return x;
 }
 
+static inline uint32_t r_mie(void) {
+    uint32_t x;
+    asm volatile("csrr %0, mie" : "=r"(x));
+    return x;
+}
+
+static inline void w_mie(uint32_t x) {
+    asm volatile("csrw mie, %0" : : "r"(x));
+}
+
+static inline uint32_t r_mstatus(void) {
+    uint32_t x;
+    asm volatile("csrr %0, mstatus" : "=r"(x));
+    return x;
+}
+
+static inline void w_mstatus(uint32_t x) {
+    asm volatile("csrw mstatus, %0" : : "r"(x));
+}
+
 #endif
