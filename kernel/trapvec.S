@@ -23,7 +23,11 @@ trap_vector:
         sw a6, 56(sp)
         sw a7, 60(sp)
 
+        csrr a0, mepc
+
         call trap_handler
+
+        csrw mepc, a0
 
         # restore registers
         lw ra, 0(sp)

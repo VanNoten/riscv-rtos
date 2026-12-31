@@ -9,5 +9,5 @@ void timer_init(void) {
     *mtimecmp = *mtime + TIMER_INTERVAL;
 
     w_mie(r_mie() | (1 << 7)); // enable timer interrupts
-    w_mstatus(r_mstatus() | (1 << 3)); // enable global interrupts
+    // first task enables global interrupts once its stack is active
 }
