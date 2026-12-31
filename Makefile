@@ -2,7 +2,7 @@ CC      = riscv64-unknown-elf-gcc
 QEMU    = qemu-system-riscv32
 
 CFLAGS  = -g -ffreestanding -nostdlib -fno-builtin -Wall -Wextra \
-          -march=rv32im_zicsr -mabi=ilp32 -I.
+          -march=rv32im_zicsr -mabi=ilp32 -I. -Ikernel -Idrivers
 LDFLAGS = -T kernel/kernel.ld
 
 BUILD   = build
